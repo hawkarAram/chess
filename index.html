@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chess Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="header">
+            <h1 class="title">Chess</h1>
+            <div class="status" id="status">White's turn</div>
+        </div>
+        <div class="board" id="board"></div>
+        <div class="captured-container">
+            <div class="captured-section">
+                <div class="captured-title">White Captured</div>
+                <div class="captured" id="captured-white"></div>
+            </div>
+            <div class="captured-section">
+                <div class="captured-title">Black Captured</div>
+                <div class="captured" id="captured-black"></div>
+            </div>
+        </div>
+        <div class="controls">
+            <button class="reset-btn" onclick="resetGame()">Reset Game</button>
+            <select class="bg-select" id="bgSelect" onchange="changeBackground(this.value)">
+                <option value="default">Default Background</option>
+                <option value="city1">Hawler (Erbil), Kurdistan</option>
+                <option value="city2">Slemani, Kurdistan</option>
+            </select>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

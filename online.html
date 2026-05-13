@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Chess Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div id="lobby" class="lobby">
+            <h1 class="title">Online Chess</h1>
+            <div class="lobby-content">
+                <button class="reset-btn" onclick="createGame()">Create Game</button>
+                <div class="join-section">
+                    <input type="text" id="gameIdInput" placeholder="Enter Game ID" maxlength="6">
+                    <button class="reset-btn" onclick="joinGame()">Join Game</button>
+                </div>
+            </div>
+            <div id="gameInfo" class="game-info"></div>
+        </div>
+        <div id="gameArea" class="game-area" style="display: none;">
+            <div class="header">
+                <h1 class="title">Chess</h1>
+                <div class="status" id="status">White's turn</div>
+            </div>
+            <div class="board" id="board"></div>
+            <div class="captured-container">
+                <div class="captured-section">
+                    <div class="captured-title">White Captured</div>
+                    <div class="captured" id="captured-white"></div>
+                </div>
+                <div class="captured-section">
+                    <div class="captured-title">Black Captured</div>
+                    <div class="captured" id="captured-black"></div>
+                </div>
+            </div>
+            <div class="controls">
+                <button class="reset-btn" onclick="resetGame()">Reset Game</button>
+                <button class="reset-btn" onclick="leaveGame()">Leave Game</button>
+                <select class="bg-select" id="bgSelect" onchange="changeBackground(this.value)">
+                    <option value="default">Default Background</option>
+                    <option value="city1">Hawler (Erbil), Kurdistan</option>
+                    <option value="city2">Slemani, Kurdistan</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="online-script.js"></script>
+</body>
+</html>

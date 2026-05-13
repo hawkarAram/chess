@@ -1,0 +1,324 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    overflow: hidden;
+    transition: background 0.5s ease;
+}
+
+body.bg-city1 {
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('images/map-very-beautiful-city-iraq-cities-erbil-307101625.webp');
+    background-size: cover;
+    background-position: center;
+}
+
+body.bg-city2 {
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('images/map-very-beautiful-city-iraq-cities-slemania-sulaymaniyah-307098354.webp');
+    background-size: cover;
+    background-position: center;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(255,255,255,0.05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.03) 0%, transparent 50%),
+        radial-gradient(circle at 50% 80%, rgba(255,255,255,0.04) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.header {
+    text-align: center;
+}
+
+.title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    background: linear-gradient(45deg, #e94560, #ff6b6b, #ffa502);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.status {
+    background: linear-gradient(135deg, #0f3460, #1a1a2e);
+    color: #fff;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: 600;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+.status.check {
+    animation: pulse 1s infinite;
+    background: linear-gradient(135deg, #e94560, #ff6b6b);
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(8, 70px);
+    grid-template-rows: repeat(8, 70px);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.5),
+        inset 0 0 0 3px rgba(255, 255, 255, 0.1);
+    background: linear-gradient(135deg, #2c3e50, #34495e);
+    padding: 15px;
+}
+
+.square {
+    width: 70px;
+    height: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 48px;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.square.light {
+    background: linear-gradient(135deg, #f0d9b5, #e8c99a);
+}
+
+.square.dark {
+    background: linear-gradient(135deg, #b58863, #90674a);
+}
+
+.square.selected {
+    background: linear-gradient(135deg, #81b622, #5d8c1f);
+    box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.5);
+    transform: scale(1.05);
+    z-index: 2;
+}
+
+.square.valid-move {
+    position: relative;
+}
+
+.square.valid-move::before {
+    content: '';
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 0, 0, 0.3), transparent);
+    z-index: 1;
+}
+
+.square.valid-move-capture {
+    position: relative;
+}
+
+.square.valid-move-capture::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 4px solid #e74c3c;
+    box-sizing: border-box;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.square.check {
+    background: linear-gradient(135deg, #ff6b6b, #ee5a5a);
+    animation: danger-pulse 0.5s infinite alternate;
+}
+
+@keyframes danger-pulse {
+    from { box-shadow: inset 0 0 20px rgba(231, 76, 60, 0.5); }
+    to { box-shadow: inset 0 0 30px rgba(231, 76, 60, 0.8); }
+}
+
+.lobby {
+    text-align: center;
+}
+
+.lobby-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.join-section {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.join-section input {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 50px;
+    font-size: 16px;
+    outline: none;
+    width: 150px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.game-info {
+    margin-top: 20px;
+    color: #fff;
+    font-size: 16px;
+}
+
+.game-area {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+}
+
+.game-area.active {
+    display: flex;
+}
+
+.piece {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease;
+}
+
+.square:hover .piece {
+    transform: scale(1.1);
+}
+
+.captured-container {
+    display: flex;
+    gap: 30px;
+    margin-top: 10px;
+}
+
+.captured-section {
+    background: linear-gradient(135deg, #0f3460, #1a1a2e);
+    padding: 15px 20px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+.captured-title {
+    color: #fff;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    opacity: 0.7;
+}
+
+.captured {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.captured .piece {
+    width: 32px;
+    height: 32px;
+    font-size: 24px;
+}
+
+.white-piece {
+    color: #fff;
+    filter: drop-shadow(1px 1px 2px rgba(0, 0, 0, 0.5));
+}
+
+.black-piece {
+    color: #000;
+    filter: drop-shadow(1px 1px 2px rgba(255, 255, 255, 0.5));
+}
+
+.reset-btn {
+    background: linear-gradient(135deg, #e94560, #ff6b6b);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 20px rgba(233, 69, 96, 0.3);
+    letter-spacing: 1px;
+}
+
+.reset-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 25px rgba(233, 69, 96, 0.4);
+}
+
+.reset-btn:active {
+    transform: translateY(1px);
+}
+
+.controls {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.bg-select {
+    background: linear-gradient(135deg, #0f3460, #1a1a2e);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 10px 20px;
+    font-size: 14px;
+    border-radius: 50px;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    appearance: none;
+    outline: none;
+}
+
+.bg-select option {
+    background: #1a1a2e;
+    color: #fff;
+}
+
+.bg-select:hover {
+    border-color: rgba(255, 255, 255, 0.4);
+}
